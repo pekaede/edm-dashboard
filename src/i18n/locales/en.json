@@ -123,6 +123,7 @@
   "marketFilterLabel": "Filter by Market",
   "marketCurrent": "Current: ",
   "marketUnitEmails": "{count, plural, one {email} other {emails}}",
+  "siteHistoricalUsSourceSuffix": " (historical US fallback source)",
   "themePrice": "Price Promotion",
   "themeBehavior": "Behavior-triggered",
   "themeNew": "New Arrival",

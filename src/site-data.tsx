@@ -9,7 +9,7 @@ import {
 } from "react";
 import { matchesMarket, useExtendedEmails, type EmailRecord, type ExtendedEmailsResult } from "./email-data";
 import { getMarketLabel, type MarketFilterValue } from "./components/MarketFilter";
-import { useLocale } from "./i18n";
+import { translate, useLocale } from "./i18n";
 import { aggregateThreeWeek } from "./three-week-aggregation";
 
 export interface SiteSelection {
@@ -154,7 +154,7 @@ export function useSiteFilters() {
 
 /** 当前语言下的站点标签（getMarketLabel 走当前语言翻译）。 */
 function siteMarketLabel(market: MarketFilterValue, dataSource: string): string {
-  return `${getMarketLabel(market)}${dataSource === "json" ? "（历史 US 回滚源）" : ""}`;
+  return `${getMarketLabel(market)}${dataSource === "json" ? translate("siteHistoricalUsSourceSuffix") : ""}`;
 }
 
 function useSiteData(): SiteDataValue {
