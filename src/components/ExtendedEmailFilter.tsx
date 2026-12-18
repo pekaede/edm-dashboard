@@ -38,6 +38,19 @@ import { ExtendedEmailsState } from "./ExtendedEmailsState";
 import { getMarketLabel } from "./MarketFilter";
 
 const PAGE_SIZE = 50;
+
+export function getSafeOriginalUrl(url: string | undefined): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return null;
+  try {
+    const parsed = new URL(trimmed);
+    return (parsed.protocol === "http:" || parsed.protocol === "https:") && parsed.hostname ? trimmed : null;
+  } catch {
+    return null;
+  }
+}
+
 const EMAIL_LIST_SCROLL_KEY = "edm-emails-list-scroll";
 const EMAIL_LIST_ANCHOR_KEY = "edm-emails-list-anchor";
 const EMAIL_WINDOW_SCROLL_KEY = "edm-emails-window-scroll";
@@ -1358,6 +1371,7 @@ export function ExtendedEmailFilter() {
                   const isFav = favoriteKeys.has(emailKey);
                   const isExpanded = expandedRowKeys.has(emailKey);
                   const hasKeywords = email.keywords.length > 0;
+                  const safeOriginalUrl = getSafeOriginalUrl(email.url);
 
                   return (
                     <tr
@@ -1467,9 +1481,9 @@ export function ExtendedEmailFilter() {
 
                       {/* Original URL cell */}
                       <td className="whitespace-nowrap border-b border-[var(--divider-email)] px-5 py-4 align-middle">
-                        {email.url ? (
+                        {safeOriginalUrl ? (
                           <a
-                            href={email.url}
+                            href={safeOriginalUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={t("efOriginalAria", { brand: email.brand, date: email.date })}
