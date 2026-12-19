@@ -9,7 +9,7 @@ export const liveEnv = {
 
 export function emailRow(source_index, market = "US") {
   return {
-    brand: market === "US" ? "Zara" : "SHEIN", sent_date: "2026-11-26", market,
+    brand: market === "US" ? "Zara" : "SHEIN", sent_date: "2026-11-27", market,
     theme: "new", keywords: [], original_url: null, day_seq: source_index, source_index,
   };
 }
