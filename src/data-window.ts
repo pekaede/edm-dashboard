@@ -6,8 +6,8 @@
 
 /** live Supabase 窗口（93 天，随每日任务滑动）。 */
 export const LIVE_WINDOW = {
-  start: "2026-09-19",
-  end: "2026-12-20",
+  start: "2026-09-20",
+  end: "2026-12-21",
 } as const;
 
 /** JSON 回滚快照窗口（历史 US 样本，固定不滑动）。 */
