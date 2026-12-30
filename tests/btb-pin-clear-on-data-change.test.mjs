@@ -11,7 +11,7 @@ import { flushPromises } from "./source-module.mjs";
 
 function mk(brand, theme, i) {
   return {
-    date: "2026-12-07", brand, theme, keywords: [], market: "US", day_seq: 1, source_index: i,
+    date: "2026-12-08", brand, theme, keywords: [], market: "US", day_seq: 1, source_index: i,
   };
 }
 
