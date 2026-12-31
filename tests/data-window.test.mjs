@@ -11,12 +11,12 @@ import {
 
 describe("数据窗口边界", () => {
   it("live 窗口固定当前起止，含首尾共 93 天", () => {
-    assert.deepEqual(LIVE_WINDOW, { start: "2026-09-28", end: "2026-12-29" });
+    assert.deepEqual(LIVE_WINDOW, { start: "2026-09-29", end: "2026-12-30" });
     assert.equal(windowDays(LIVE_WINDOW), 93);
   });
 
   it("三周窗口含首尾共 22 天，完全落在 live 窗口内", () => {
-    assert.deepEqual(THREE_WEEK_WINDOW, { start: "2026-12-08", end: "2026-12-29" });
+    assert.deepEqual(THREE_WEEK_WINDOW, { start: "2026-12-09", end: "2026-12-30" });
     assert.equal(windowDays(THREE_WEEK_WINDOW), 22);
     assert.ok(THREE_WEEK_WINDOW.start >= LIVE_WINDOW.start);
     assert.equal(THREE_WEEK_WINDOW.end, LIVE_WINDOW.end);
@@ -25,17 +25,17 @@ describe("数据窗口边界", () => {
   it("按窗口起点派生连续的 7、7、8 天分桶及标签", () => {
     const weeks = deriveThreeWeekWeeks(THREE_WEEK_WINDOW);
     assert.deepEqual(weeks, [
-      { id: "W1", label: "Week 1", range: "12/8–12/14", start: "2026-12-08", end: "2026-12-14" },
-      { id: "W2", label: "Week 2", range: "12/15–12/21", start: "2026-12-15", end: "2026-12-21" },
-      { id: "W3", label: "Week 3", range: "12/22–12/29", start: "2026-12-22", end: "2026-12-29" },
+      { id: "W1", label: "Week 1", range: "12/9–12/15", start: "2026-12-09", end: "2026-12-15" },
+      { id: "W2", label: "Week 2", range: "12/16–12/22", start: "2026-12-16", end: "2026-12-22" },
+      { id: "W3", label: "Week 3", range: "12/23–12/30", start: "2026-12-23", end: "2026-12-30" },
     ]);
     assert.deepEqual(weeks.map(windowDays), [7, 7, 8]);
   });
 
   it("聚合包含窗口和各周首尾，排除前一天和后一天", () => {
     const dates = [
-      "2026-12-07", "2026-12-08", "2026-12-14", "2026-12-15",
-      "2026-12-21", "2026-12-22", "2026-12-29", "2026-12-30",
+      "2026-12-08", "2026-12-09", "2026-12-15", "2026-12-16",
+      "2026-12-22", "2026-12-23", "2026-12-30", "2026-12-31",
     ];
     const emails = dates.map((date, index) => ({
       date, brand: "Zara", theme: "new", keywords: [], market: "US",
